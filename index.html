@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منوی تا کافه... | TaCafe — تئوری انتخاب در قالب طعم</title>
+  <meta name="description" content="منوی آنلاین تا کافه... (TaCafe) اصفهان — قهوه، دم‌آوری تخصصی با دقت ۰.۱ گرم، دمنوش، شیک و داستان تئوری انتخاب">
+  <meta name="theme-color" content="#142642">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- SVG Icon Sprite (Duotone Navy + Terracotta for all 25 items + UI emblems) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <defs>
+      <!-- 1. Espresso -->
+      <symbol id="icon-espresso" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M24 19c-2-3 2-6 0-9" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M33 18c-2-3 2-6 0-9" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="29" cy="25" rx="13" ry="3.5" fill="var(--orange)" opacity="0.9"/>
+        <path d="M16 25h26l-3 17a8 8 0 0 1-8 7h-4a8 8 0 0 1-8-7l-3-17z" fill="var(--navy)"/>
+        <path d="M42 28h5a5 5 0 0 1 0 10h-6" fill="none" stroke="var(--navy)" stroke-width="3.2" stroke-linecap="round"/>
+        <rect x="13" y="51" width="32" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 2. Americano -->
+      <symbol id="icon-americano" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M23 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M32 14c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-3" d="M40 16c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16 21h28v20a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10V21z" fill="var(--navy)"/>
+        <path d="M19 25h22v4H19z" fill="var(--orange)"/>
+        <path d="M44 25h5a5.5 5.5 0 0 1 0 11h-5" fill="none" stroke="var(--navy)" stroke-width="3.2"/>
+        <rect x="14" y="53" width="32" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 3. Turkish Coffee (Cezve) -->
+      <symbol id="icon-turkish" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M22 16c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M30 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M17 22h18l3 24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4l3-24z" fill="var(--navy)"/>
+        <path d="M15 22l4-4h14l4 4z" fill="var(--orange)"/>
+        <path d="M36 28l18-7" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="55" cy="20.5" r="2.5" fill="var(--navy)"/>
+        <rect x="13" y="52" width="26" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 4. Cafe Latte -->
+      <symbol id="icon-latte" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M25 16c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M35 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M15 24h30c0 14-5 24-15 24S15 38 15 24z" fill="var(--navy)"/>
+        <ellipse cx="30" cy="24" rx="15" ry="4.5" fill="var(--cream)" stroke="var(--navy)" stroke-width="2"/>
+        <path d="M30 22c-2.5 0-4.5 2-4.5 4 2.5 0 4.5-1 4.5-1s2 1 4.5 1c0-2-2-4-4.5-4z" fill="var(--orange)"/>
+        <path d="M45 27h4.5a4.5 4.5 0 0 1 0 9H44" fill="none" stroke="var(--navy)" stroke-width="3"/>
+        <ellipse cx="30" cy="51" rx="18" ry="3" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 5. Cappuccino Classic -->
+      <symbol id="icon-cappuccino" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M24 14c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M34 13c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 25c0-5 5-8 12-8s12 3 12 8z" fill="var(--orange)" opacity="0.9"/>
+        <circle cx="24" cy="21" r="4" fill="var(--cream)"/>
+        <circle cx="30" cy="19" r="5" fill="var(--cream)"/>
+        <circle cx="36" cy="21" r="4" fill="var(--cream)"/>
+        <path d="M15 25h30l-3 17a10 10 0 0 1-10 8h-4a10 10 0 0 1-10-8l-3-17z" fill="var(--navy)"/>
+        <path d="M44 28h5a4.5 4.5 0 0 1 0 9h-6" fill="none" stroke="var(--navy)" stroke-width="3"/>
+        <rect x="14" y="52" width="32" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 6. Mocha -->
+      <symbol id="icon-mocha" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M26 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M35 14c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 20h24l-2.5 29a5 5 0 0 1-5 4h-9a5 5 0 0 1-5-4L18 20z" fill="var(--navy)"/>
+        <path d="M19.5 34h21l-1 14a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4l-1-14z" fill="var(--orange)"/>
+        <path d="M18 20c3-4 21-4 24 0z" fill="var(--cream)" stroke="var(--navy)" stroke-width="1.5"/>
+        <path d="M42 25h4.5a4.5 4.5 0 0 1 0 9H41" fill="none" stroke="var(--navy)" stroke-width="3"/>
+      </symbol>
+
+      <!-- 7. Cold Brew -->
+      <symbol id="icon-coldbrew" viewBox="0 0 64 64">
+        <rect x="24" y="9" width="16" height="5" rx="2" fill="var(--orange)"/>
+        <path d="M26 14h12l2 7 4 5v25a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5V26l4-5 2-7z" fill="var(--navy)"/>
+        <rect x="23" y="31" width="18" height="14" rx="2" fill="var(--cream)"/>
+        <circle cx="32" cy="38" r="4" fill="var(--orange)"/>
+        <path class="drip-dot" d="M32 23v4" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- 8. Iced Coffee -->
+      <symbol id="icon-icedcoffee" viewBox="0 0 64 64">
+        <path d="M38 8l-5 15" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M19 20h26l-4 32a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4l-4-32z" fill="var(--navy)"/>
+        <rect class="ice-cube" x="23" y="24" width="8" height="8" rx="1.5" transform="rotate(-12 27 28)" fill="var(--cream)" opacity="0.9"/>
+        <rect class="ice-cube" x="33" y="27" width="8" height="8" rx="1.5" transform="rotate(14 37 31)" fill="var(--orange)"/>
+        <rect x="25" y="38" width="14" height="10" rx="2" fill="var(--orange)" opacity="0.25"/>
+      </symbol>
+
+      <!-- 9. Iced Latte -->
+      <symbol id="icon-icedlatte" viewBox="0 0 64 64">
+        <path d="M39 7l-6 17" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M19 19h26l-3.5 33a4 4 0 0 1-4 4H26.5a4 4 0 0 1-4-4L19 19z" fill="var(--cream)" stroke="var(--navy)" stroke-width="2.6"/>
+        <path d="M21 36h22l-1.8 16a3 3 0 0 1-3 3H25.8a3 3 0 0 1-3-3L21 36z" fill="var(--navy)"/>
+        <path d="M20 26c4-2 8 2 12 0s8-2 12 0v10H20V26z" fill="var(--orange)" opacity="0.85"/>
+        <rect class="ice-cube" x="24" y="21" width="7" height="7" rx="1.5" transform="rotate(-10 27 24)" fill="var(--navy)" opacity="0.35"/>
+      </symbol>
+
+      <!-- 10. Iced Mocha -->
+      <symbol id="icon-icedmocha" viewBox="0 0 64 64">
+        <path d="M38 7l-5 15" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M19 20h26l-3.5 32a4 4 0 0 1-4 4H26.5a4 4 0 0 1-4-4L19 20z" fill="var(--navy)"/>
+        <path d="M22 42h20l-1 10a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3l-1-10z" fill="var(--orange)"/>
+        <path d="M20 20c2-5 22-5 24 0z" fill="var(--cream)" stroke="var(--navy)" stroke-width="2"/>
+        <rect class="ice-cube" x="25" y="26" width="7" height="7" rx="1.5" transform="rotate(12 28 29)" fill="var(--cream)" opacity="0.85"/>
+      </symbol>
+
+      <!-- 11. Affogato -->
+      <symbol id="icon-affogato" viewBox="0 0 64 64">
+        <path d="M18 27h28l-3 18a10 10 0 0 1-10 8h-2a10 10 0 0 1-10-8l-3-18z" fill="var(--navy)"/>
+        <circle cx="32" cy="25" r="9" fill="var(--cream)" stroke="var(--navy)" stroke-width="2"/>
+        <path class="drip-dot" d="M39 10l-4 11" stroke="var(--orange)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M25 22c3 3 11 3 14 0" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="20" y="53" width="24" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 12. Karak Chai -->
+      <symbol id="icon-karak" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M25 16c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M35 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M17 24h26l-3 22a6 6 0 0 1-6 5h-8a6 6 0 0 1-6-5l-3-22z" fill="var(--orange)"/>
+        <path d="M19 30h22l-2 15a5 5 0 0 1-5 4h-8a5 5 0 0 1-5-4l-2-15z" fill="var(--navy)"/>
+        <circle cx="27" cy="24" r="2.2" fill="var(--cream)"/>
+        <circle cx="34" cy="24" r="1.8" fill="var(--cream)"/>
+        <rect x="14" y="53" width="32" height="3.5" rx="1.75" fill="var(--navy)"/>
+      </symbol>
+
+      <!-- 13. Hot Chocolate -->
+      <symbol id="icon-hotchoc" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M24 14c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M34 13c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="21" y="18" width="8" height="7" rx="2" fill="var(--cream)" stroke="var(--navy)" stroke-width="1.8"/>
+        <rect x="31" y="17" width="8" height="7" rx="2" fill="var(--cream)" stroke="var(--navy)" stroke-width="1.8"/>
+        <path d="M16 24h28v18a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10V24z" fill="var(--navy)"/>
+        <path d="M16 24h28v6H16z" fill="var(--orange)"/>
+        <path d="M44 27h5a5 5 0 0 1 0 10h-5" fill="none" stroke="var(--navy)" stroke-width="3"/>
+      </symbol>
+
+      <!-- 14. Masala -->
+      <symbol id="icon-masala" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M25 16c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M35 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16 24h28l-3 18a9 9 0 0 1-9 8h-4a9 9 0 0 1-9-8l-3-18z" fill="var(--navy)"/>
+        <path d="M30 20l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="var(--orange)"/>
+        <path d="M44 27h4.5a4.5 4.5 0 0 1 0 9H43" fill="none" stroke="var(--navy)" stroke-width="3"/>
+        <rect x="14" y="52" width="32" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 15. Nescafe -->
+      <symbol id="icon-nescafe" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M26 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M36 14c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="16" y="21" width="28" height="29" rx="6" fill="var(--orange)"/>
+        <rect x="21" y="29" width="18" height="12" rx="3" fill="var(--cream)"/>
+        <path d="M25 35h10" stroke="var(--navy)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M44 26h5a5 5 0 0 1 0 10h-5" fill="none" stroke="var(--navy)" stroke-width="3.2"/>
+      </symbol>
+
+      <!-- 16. Pistachio Saffron Latte -->
+      <symbol id="icon-pistachio-latte" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M25 16c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M35 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16 25h28l-3 18a10 10 0 0 1-10 8h-2a10 10 0 0 1-10-8l-3-18z" fill="var(--navy)"/>
+        <ellipse cx="30" cy="25" rx="14" ry="4" fill="var(--orange)"/>
+        <ellipse cx="26" cy="24" rx="3.2" ry="2" transform="rotate(-20 26 24)" fill="var(--cream)"/>
+        <ellipse cx="34" cy="24" rx="3.2" ry="2" transform="rotate(20 34 24)" fill="var(--cream)"/>
+        <path d="M44 28h4.5a4.5 4.5 0 0 1 0 9H43" fill="none" stroke="var(--navy)" stroke-width="3"/>
+        <rect x="14" y="53" width="32" height="3" rx="1.5" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 17. Shakes (Nutella / Chocolate / Milkshake / Coffee Shake) -->
+      <symbol id="icon-shake-nutella" viewBox="0 0 64 64">
+        <path d="M39 7l-6 14" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 24c0-7 6-11 12-11s12 4 12 11z" fill="var(--cream)" stroke="var(--navy)" stroke-width="2.4"/>
+        <path d="M19 24h26l-4 27a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4l-4-27z" fill="var(--navy)"/>
+        <path d="M21 26c4 4 6-2 11 2s7-2 11 0v8H21v-8z" fill="var(--orange)"/>
+        <rect x="27" y="55" width="10" height="3" rx="1.5" fill="var(--orange)"/>
+      </symbol>
+
+      <symbol id="icon-shake-choc" viewBox="0 0 64 64">
+        <path d="M38 7l-5 14" stroke="var(--navy)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M21 23c2-7 20-7 22 0z" fill="var(--orange)"/>
+        <path d="M19 23h26l-4 28a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4l-4-28z" fill="var(--navy)"/>
+        <rect x="25" y="31" width="14" height="14" rx="2" fill="var(--orange)" opacity="0.9"/>
+        <path d="M25 38h14M32 31v14" stroke="var(--navy)" stroke-width="2"/>
+      </symbol>
+
+      <symbol id="icon-milkshake" viewBox="0 0 64 64">
+        <path d="M39 7l-6 14" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M21 23c2-8 20-8 22 0z" fill="var(--cream)" stroke="var(--navy)" stroke-width="2.4"/>
+        <circle cx="32" cy="14" r="3.5" fill="var(--orange)"/>
+        <path d="M19 23h26l-4 28a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4l-4-28z" fill="var(--cream)" stroke="var(--navy)" stroke-width="2.6"/>
+        <path d="M21 36h22l-1.5 14a3 3 0 0 1-3 3H25.5a3 3 0 0 1-3-3L21 36z" fill="var(--navy)"/>
+      </symbol>
+
+      <symbol id="icon-shake-coffee" viewBox="0 0 64 64">
+        <path d="M39 7l-6 14" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M21 23c2-7 20-7 22 0z" fill="var(--orange)"/>
+        <path d="M19 23h26l-4 28a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4l-4-28z" fill="var(--navy)"/>
+        <ellipse cx="32" cy="39" rx="5.5" ry="7.5" transform="rotate(-20 32 39)" fill="var(--cream)"/>
+        <path d="M31 32c2 5 0 9 2 14" stroke="var(--navy)" stroke-width="2" fill="none"/>
+      </symbol>
+
+      <!-- 22. Sharbat Esfahan (Two-tone drink) -->
+      <symbol id="icon-esfahan" viewBox="0 0 64 64">
+        <path d="M20 15h24l-3.5 36a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4L20 15z" fill="var(--cream)" stroke="var(--navy)" stroke-width="2.6"/>
+        <path d="M21.5 29h21l-1.3 13H22.8l-1.3-13z" fill="var(--orange)"/>
+        <path d="M22.8 42h18.4l-1 9.5a3 3 0 0 1-3 2.5H26.8a3 3 0 0 1-3-2.5L22.8 42z" fill="var(--navy)"/>
+        <circle cx="28" cy="23" r="1.6" fill="var(--navy)"/>
+        <circle cx="35" cy="21" r="1.6" fill="var(--navy)"/>
+        <circle cx="32" cy="25" r="1.6" fill="var(--orange)"/>
+        <path d="M40 12l5-4" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- 23. Herbal Infusion (Damnoosh) -->
+      <symbol id="icon-herbal" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M26 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M36 14c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 27h26a13 13 0 0 1-26 0z" fill="var(--navy)"/>
+        <ellipse cx="31" cy="27" rx="13" ry="3.5" fill="var(--orange)"/>
+        <path d="M31 20c4-4 9-3 10 2-4 3-8 2-10-2z" fill="var(--orange)"/>
+        <path d="M44 29h5a4 4 0 0 1 0 8h-5" fill="none" stroke="var(--navy)" stroke-width="3"/>
+        <rect x="16" y="48" width="30" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- 24. Black Tea with Saffron Syrup -->
+      <symbol id="icon-blacktea" viewBox="0 0 64 64">
+        <path class="steam-path steam-1" d="M27 15c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-path steam-2" d="M37 14c-2-3 2-5 0-8" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M21 21h22c0 8-3 12-3 17 0 6 4 9 4 13H20c0-4 4-7 4-13 0-5-3-9-3-17z" fill="var(--orange)" stroke="var(--navy)" stroke-width="2.5"/>
+        <path d="M23 32h18c0 5-2 7-2 10 0 4 2 6 2 8H23c0-2 2-4 2-8 0-3-2-5-2-10z" fill="var(--navy)" opacity="0.88"/>
+        <ellipse cx="32" cy="53" rx="16" ry="3" fill="var(--navy)"/>
+      </symbol>
+
+      <!-- 25. Cake of the Day -->
+      <symbol id="icon-cake" viewBox="0 0 64 64">
+        <path d="M13 33l25-15c6 3 11 8 13 15H13z" fill="var(--orange)"/>
+        <path d="M13 33h38v16H13V33z" fill="var(--navy)"/>
+        <path d="M13 40h38v3H13z" fill="var(--cream)"/>
+        <circle cx="34" cy="16" r="4" fill="var(--navy)"/>
+        <rect x="10" y="51" width="44" height="3.5" rx="1.75" fill="var(--orange)"/>
+      </symbol>
+
+      <!-- UI Icons -->
+      <symbol id="icon-book" viewBox="0 0 24 24">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5zm16 0A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="icon-scale" viewBox="0 0 48 48">
+        <rect x="6" y="14" width="36" height="24" rx="5" fill="var(--navy)"/>
+        <rect x="11" y="10" width="26" height="6" rx="2" fill="var(--orange)"/>
+        <rect class="scale-lcd" x="13" y="21" width="22" height="10" rx="2" fill="var(--cream)"/>
+        <text x="24" y="28.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--navy)" font-family="sans-serif">0.1g</text>
+      </symbol>
+
+      <symbol id="icon-pourover" viewBox="0 0 48 48">
+        <path d="M12 10h24l-9 13h-6L12 10z" fill="var(--orange)"/>
+        <path class="drip-dot" d="M24 25v5" stroke="var(--orange)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M15 31h18l2 10a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3l2-10z" fill="var(--navy)"/>
+        <path class="brew-wave" d="M16 37c3-1.2 5 1.2 8 0s5 1.2 8 0" fill="none" stroke="var(--orange-bright)" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Architectural Geometric Top Border (Echoing Cafe Tile Wall) -->
+  <div class="wall-ribbon" aria-hidden="true">
+    <span class="block block-navy"></span>
+    <span class="block block-orange"></span>
+    <span class="block block-cream"></span>
+    <span class="block block-orange-sm"></span>
+    <span class="block block-navy-wide"></span>
+  </div>
+
+  <!-- Compact Editorial Header: Menu stays immediately visible above the fold -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <div class="logo-stage">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="75 8 2136 526" class="brand-logo" role="img" aria-label="لوگوی تا کافه... (TaCafe)">
+            <path d="M 495.424 345.682 L 691.374 406.284 L 691.374 406.284 L 681.212 447.929 L 681.212 447.929 L 482.782 386.558 L 482.782 386.558 L 495.424 345.682 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 686.511 450.100 C 659.771 442.009 642.333 417.797 641.619 391.322 L 641.619 391.322 L 695.768 407.699 L 695.768 407.699 C 696.774 408.195 697.840 408.617 698.954 408.955 L 698.954 408.955 C 709.638 412.191 720.935 406.146 724.163 395.454 L 724.163 395.454 C 724.805 393.337 725.078 391.199 725.027 389.103 L 725.027 389.103 L 766.590 402.938 L 766.590 402.938 C 766.230 404.595 765.807 406.250 765.308 407.902 L 765.308 407.902 C 755.205 441.301 719.915 460.200 686.511 450.100 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1004.416 265.873 L 1810.049 265.873 L 1810.049 265.873 L 1810.049 308.660 L 1810.049 308.660 L 1004.416 308.660 L 1004.416 308.660 L 1004.416 265.873 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1956.703 222.269 L 2157.563 222.269 L 2157.563 222.269 L 2157.563 265.055 L 2157.563 265.055 L 1956.703 265.055 L 1956.703 265.055 L 1956.703 222.269 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 921.576 304.255 L 1173.173 52.657 L 1173.173 52.657 L 1233.683 52.657 L 1233.683 52.657 L 949.567 336.773 L 949.567 336.773 C 940.426 326.140 930.425 314.525 921.576 304.255 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 896.427 394.433 C 891.203 366.357 897.547 336.281 916.483 311.866 L 916.483 311.866 L 950.999 338.139 L 950.999 338.139 C 938.093 354.770 935.148 375.878 941.223 394.433 L 941.223 394.433 L 896.427 394.433 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 899.813 346.600 C 911.446 300.019 954.680 265.487 1008.294 266.066 L 1008.294 266.066 L 1007.550 308.829 L 1007.550 308.829 C 980.520 308.531 957.049 323.436 946.630 344.965 L 946.630 344.965 L 899.813 346.600 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 764.413 452.780 L 764.413 266.828 L 764.413 266.828 L 808.251 266.828 L 808.251 266.828 L 808.251 452.780 L 808.251 452.780 L 764.413 452.780 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 507.741 265.007 C 535.612 264.760 559.429 282.603 568.050 307.576 L 568.050 307.576 L 510.380 308.087 L 510.380 308.087 C 509.638 308.011 508.886 307.977 508.122 307.984 L 508.122 307.984 C 496.953 308.083 487.977 317.220 488.076 328.388 L 488.076 328.388 C 488.164 338.276 495.338 346.439 504.733 348.113 L 504.733 348.113 L 487.969 388.062 L 487.969 388.062 C 463.242 379.660 445.343 356.357 445.098 328.769 L 445.098 328.769 C 444.790 293.870 472.842 265.316 507.741 265.007 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 512.125 264.993 L 808.164 264.993 L 808.164 264.993 L 808.164 307.780 L 808.164 307.780 L 512.125 307.780 L 512.125 307.780 L 512.125 264.993 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 722.968 149.729 L 809.214 149.729 L 809.214 149.729 L 809.214 242.609 L 809.214 242.609 L 722.968 242.609 L 722.968 242.609 L 722.968 149.729 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1311.141 138.362 L 1311.141 154.591 L 1311.141 154.591 L 1333.836 154.591 L 1333.836 154.591 L 1333.836 245.497 L 1333.836 245.497 L 1350.142 245.497 L 1350.142 245.497 L 1350.142 154.591 L 1350.142 154.591 L 1372.836 154.591 L 1372.836 154.591 L 1372.836 138.362 L 1372.836 138.362 L 1311.141 138.362" fill="#142642" fill-rule="evenodd"/>
+            <path d="M 1417.326 154.758 C 1406.745 154.758 1397.698 158.515 1390.210 166.003 L 1390.210 166.003 C 1382.722 173.492 1378.990 182.513 1378.990 193.094 L 1378.990 193.094 C 1378.990 203.674 1382.722 212.722 1390.210 220.210 L 1390.210 220.210 C 1397.698 227.698 1406.745 231.429 1417.326 231.429 L 1417.326 231.429 C 1427.906 231.429 1436.928 227.698 1444.416 220.210 L 1444.416 220.210 C 1451.904 212.722 1455.661 203.674 1455.661 193.094 L 1455.661 193.094 C 1455.661 182.513 1451.904 173.492 1444.416 166.003 L 1444.416 166.003 C 1436.928 158.515 1427.906 154.758 1417.326 154.758 M 1417.326 247.760 C 1402.247 247.760 1389.366 242.418 1378.683 231.736 L 1378.683 231.736 C 1368.001 221.053 1362.659 208.172 1362.659 193.094 L 1362.659 193.094 C 1362.659 178.015 1368.001 165.159 1378.683 154.477 L 1378.683 154.477 C 1389.366 143.794 1402.247 138.453 1417.326 138.453 L 1417.326 138.453 C 1432.379 138.453 1445.259 143.794 1455.942 154.477 L 1455.942 154.477 C 1466.625 165.159 1471.966 178.015 1471.966 193.094 L 1471.966 193.094 C 1471.966 208.172 1466.625 221.053 1455.942 231.736 L 1455.942 231.736 C 1445.259 242.418 1432.379 247.760 1417.326 247.760" fill="#142642" fill-rule="evenodd"/>
+            <path d="M 1455.264 138.910 L 1471.282 138.910 L 1471.282 138.910 L 1471.282 246.712 L 1471.282 246.712 L 1455.264 246.712 L 1455.264 246.712 L 1455.264 138.910 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1657.279 137.032 L 1673.297 137.032 L 1673.297 137.032 L 1673.297 244.834 L 1673.297 244.834 L 1657.279 244.834 L 1657.279 244.834 L 1657.279 137.032 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1538.708 229.551 C 1528.127 229.551 1519.080 225.819 1511.592 218.331 L 1511.592 218.331 C 1504.104 210.843 1500.372 201.796 1500.372 191.215 L 1500.372 191.215 C 1500.372 180.635 1504.104 171.613 1511.592 164.125 L 1511.592 164.125 C 1519.080 156.585 1528.127 152.803 1538.708 152.803 L 1538.708 152.803 C 1545.199 152.803 1551.256 154.362 1556.904 157.455 L 1556.904 157.455 L 1556.904 139.641 L 1556.904 139.641 C 1551.001 137.597 1544.944 136.574 1538.708 136.574 L 1538.708 136.574 C 1523.629 136.574 1510.748 141.916 1500.065 152.598 L 1500.065 152.598 C 1489.382 163.281 1484.041 176.136 1484.041 191.215 L 1484.041 191.215 C 1484.041 206.294 1489.382 219.175 1500.065 229.858 L 1500.065 229.858 C 1510.748 240.540 1523.629 245.882 1538.708 245.882 L 1538.708 245.882 C 1544.944 245.882 1551.001 244.834 1556.904 242.738 L 1556.904 242.738 L 1556.904 225.001 L 1556.904 225.001 C 1551.256 228.043 1545.199 229.551 1538.708 229.551 M 1619.340 152.880 C 1608.760 152.880 1599.712 156.636 1592.224 164.125 L 1592.224 164.125 C 1584.736 171.613 1581.005 180.635 1581.005 191.215 L 1581.005 191.215 C 1581.005 201.796 1584.736 210.843 1592.224 218.331 L 1592.224 218.331 C 1599.712 225.819 1608.760 229.551 1619.340 229.551 L 1619.340 229.551 C 1629.921 229.551 1638.942 225.819 1646.431 218.331 L 1646.431 218.331 C 1653.919 210.843 1657.676 201.796 1657.676 191.215 L 1657.676 191.215 C 1657.676 180.635 1653.919 171.613 1646.431 164.125 L 1646.431 164.125 C 1638.942 156.636 1629.921 152.880 1619.340 152.880 M 1619.340 245.882 C 1604.261 245.882 1591.381 240.540 1580.698 229.858 L 1580.698 229.858 C 1570.015 219.175 1564.674 206.294 1564.674 191.215 L 1564.674 191.215 C 1564.674 176.136 1570.015 163.281 1580.698 152.598 L 1580.698 152.598 C 1591.381 141.916 1604.261 136.574 1619.340 136.574 L 1619.340 136.574 C 1634.394 136.574 1647.274 141.916 1657.957 152.598 L 1657.957 152.598 C 1668.640 163.281 1673.981 176.136 1673.981 191.215 L 1673.981 191.215 C 1673.981 206.294 1668.640 219.175 1657.957 229.858 L 1657.957 229.858 C 1647.274 240.540 1634.394 245.882 1619.340 245.882 M 1686.581 137.698 L 1686.581 244.834 L 1686.581 244.834 L 1702.809 244.834 L 1702.809 244.834 L 1702.809 199.240 L 1702.809 199.240 L 1732.456 199.240 L 1732.456 199.240 L 1732.456 182.985 L 1732.456 182.985 L 1702.809 182.985 L 1702.809 182.985 L 1702.809 153.928 L 1702.809 153.928 L 1741.221 153.928 L 1741.221 153.928 L 1741.221 137.698 L 1741.221 137.698 L 1686.581 137.698 M 1754.256 137.698 L 1754.256 244.834 L 1754.256 244.834 L 1808.896 244.834 L 1808.896 244.834 L 1808.896 228.579 L 1808.896 228.579 L 1770.484 228.579 L 1770.484 228.579 L 1770.484 199.240 L 1770.484 199.240 L 1800.130 199.240 L 1800.130 199.240 L 1800.130 182.985 L 1800.130 182.985 L 1770.484 182.985 L 1770.484 182.985 L 1770.484 153.928 L 1770.484 153.928 L 1808.896 153.928 L 1808.896 153.928 L 1808.896 137.698 L 1808.896 137.698 L 1754.256 137.698" fill="#142642" fill-rule="evenodd"/>
+            <path class="logo-flame logo-flame-a" d="M 1623.868 196.140 C 1586.536 206.570 1562.688 190.496 1572.524 158.405 L 1572.524 158.405 C 1585.405 198.252 1674.660 159.728 1660.554 200.038 L 1660.554 200.038 C 1660.554 200.038 1661.200 185.711 1623.868 196.140 Z" fill="#d9542c" fill-rule="evenodd" stroke="#d9542c" stroke-width="0.216"/>
+            <path d="M 2008.386 485.695 L 1924.518 485.695 L 1924.518 485.695 L 1924.518 529.534 L 1924.518 529.534 L 2008.386 529.534 L 2008.386 529.534 L 2008.386 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 2161.832 452.550 L 2161.832 266.828 L 2161.832 266.828 L 2205.670 266.828 L 2205.670 266.828 L 2205.670 452.550 L 2205.670 452.550 L 2161.832 452.550 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 2008.386 485.695 L 2128.012 485.695 L 2128.012 485.695 L 2128.012 529.534 L 2128.012 529.534 L 2008.386 529.534 L 2008.386 529.534 L 2008.386 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 2126.197 529.855 C 2170.015 529.855 2205.578 494.460 2205.859 450.708 L 2205.859 450.708 L 2161.709 450.708 L 2161.709 450.708 C 2161.429 470.080 2145.636 485.704 2126.197 485.704 L 2126.197 485.704 L 2125.922 485.701 L 2125.922 485.701 L 2125.922 529.851 L 2125.922 529.851 L 2126.197 529.855 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1904.453 452.550 L 1904.453 146.066 L 1904.453 146.066 L 1860.614 146.066 L 1860.614 146.066 L 1860.614 452.550 L 1860.614 452.550 L 1904.453 452.550 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 2057.897 485.695 L 1938.272 485.695 L 1938.272 485.695 L 1938.272 529.534 L 1938.272 529.534 L 2057.897 529.534 L 2057.897 529.534 L 2057.897 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1940.087 529.855 C 1896.269 529.855 1860.706 494.460 1860.425 450.708 L 1860.425 450.708 L 1904.575 450.708 L 1904.575 450.708 C 1904.855 470.080 1920.648 485.704 1940.087 485.704 L 1940.087 485.704 L 1940.362 485.701 L 1940.362 485.701 L 1940.362 529.851 L 1940.362 529.851 L 1940.087 529.855 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1767.266 452.550 L 1767.266 266.828 L 1767.266 266.828 L 1811.104 266.828 L 1811.104 266.828 L 1811.104 452.550 L 1811.104 452.550 L 1767.266 452.550 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1613.821 485.695 L 1733.446 485.695 L 1733.446 485.695 L 1733.446 529.534 L 1733.446 529.534 L 1613.821 529.534 L 1613.821 529.534 L 1613.821 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1731.632 529.855 C 1775.449 529.855 1811.013 494.460 1811.294 450.708 L 1811.294 450.708 L 1767.144 450.708 L 1767.144 450.708 C 1766.864 470.080 1751.071 485.704 1731.632 485.704 L 1731.632 485.704 L 1731.357 485.701 L 1731.357 485.701 L 1731.357 529.851 L 1731.357 529.851 L 1731.632 529.855 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 901.599 452.550 L 901.599 141.721 L 901.599 141.721 L 857.761 141.721 L 857.761 141.721 L 857.761 452.550 L 857.761 452.550 L 901.599 452.550 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1618.084 485.695 L 935.419 485.695 L 935.419 485.695 L 935.419 529.534 L 935.419 529.534 L 1618.084 529.534 L 1618.084 529.534 L 1618.084 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 937.234 529.855 C 893.416 529.855 857.853 494.460 857.571 450.708 L 857.571 450.708 L 901.722 450.708 L 901.722 450.708 C 902.001 470.080 917.795 485.704 937.234 485.704 L 937.234 485.704 L 937.508 485.701 L 937.508 485.701 L 937.508 529.851 L 937.508 529.851 L 937.234 529.855 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1767.266 452.550 L 1767.266 266.828 L 1767.266 266.828 L 1811.104 266.828 L 1811.104 266.828 L 1811.104 452.550 L 1811.104 452.550 L 1767.266 452.550 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1613.821 485.695 L 1733.446 485.695 L 1733.446 485.695 L 1733.446 529.534 L 1733.446 529.534 L 1613.821 529.534 L 1613.821 529.534 L 1613.821 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 1731.632 529.855 C 1775.449 529.855 1811.013 494.460 1811.294 450.708 L 1811.294 450.708 L 1767.144 450.708 L 1767.144 450.708 C 1766.864 470.080 1751.071 485.704 1731.632 485.704 L 1731.632 485.704 L 1731.357 485.701 L 1731.357 485.701 L 1731.357 529.851 L 1731.357 529.851 L 1731.632 529.855 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 764.413 425.987 L 764.413 266.828 L 764.413 266.828 L 808.251 266.828 L 808.251 266.828 L 808.251 425.987 L 808.251 425.987 L 764.413 425.987 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 610.968 485.695 L 730.593 485.695 L 730.593 485.695 L 730.593 529.534 L 730.593 529.534 L 610.968 529.534 L 610.968 529.534 L 610.968 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 728.778 529.855 C 772.596 529.855 808.159 494.460 808.441 450.708 L 808.441 450.708 L 764.291 450.708 L 764.291 450.708 C 764.011 470.080 748.217 485.704 728.778 485.704 L 728.778 485.704 L 728.504 485.701 L 728.504 485.701 L 728.504 529.851 L 728.504 529.851 L 728.778 529.855 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 628.220 485.695 L 442.212 485.695 L 442.212 485.695 L 442.212 529.534 L 442.212 529.534 L 628.220 529.534 L 628.220 529.534 L 628.220 485.695 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 444.027 529.855 C 400.210 529.855 364.646 494.460 364.365 450.708 L 364.365 450.708 L 408.515 450.708 L 408.515 450.708 C 408.795 470.080 424.588 485.704 444.027 485.704 L 444.027 485.704 L 444.302 485.701 L 444.302 485.701 L 444.302 529.851 L 444.302 529.851 L 444.027 529.855 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 364.993 344.133 L 364.993 451.417 L 364.993 451.417 L 408.832 451.417 L 408.832 451.417 L 408.832 344.133 L 408.832 344.133 L 364.993 344.133 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 211.549 310.988 L 331.174 310.988 L 331.174 310.988 L 331.174 267.149 L 331.174 267.149 L 211.549 267.149 L 211.549 267.149 L 211.549 310.988 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 329.359 266.828 C 373.176 266.828 408.740 302.223 409.021 345.975 L 409.021 345.975 L 364.871 345.975 L 364.871 345.975 C 364.591 326.602 348.798 310.978 329.359 310.978 L 329.359 310.978 L 329.084 310.982 L 329.084 310.982 L 329.084 266.831 L 329.084 266.831 L 329.359 266.828 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 124.055 344.133 L 124.055 529.855 L 124.055 529.855 L 80.216 529.855 L 80.216 529.855 L 80.216 344.133 L 80.216 344.133 L 124.055 344.133 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 277.500 310.988 L 157.874 310.988 L 157.874 310.988 L 157.874 267.149 L 157.874 267.149 L 277.500 267.149 L 277.500 267.149 L 277.500 310.988 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 159.689 266.828 C 115.872 266.828 80.308 302.223 80.027 345.975 L 80.027 345.975 L 124.177 345.975 L 124.177 345.975 C 124.457 326.602 140.250 310.978 159.689 310.978 L 159.689 310.978 L 159.964 310.982 L 159.964 310.982 L 159.964 266.831 L 159.964 266.831 L 159.689 266.828 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 358.724 104.971 L 358.724 199.203 L 358.724 199.203 C 358.724 223.017 339.240 242.502 315.425 242.502 L 315.425 242.502 L 195.838 242.502 L 195.838 242.502 C 172.023 242.502 152.539 223.017 152.539 199.203 L 152.539 199.203 L 152.539 104.971 L 152.539 104.971 L 177.447 104.971 L 177.447 104.971 L 177.447 201.174 L 177.447 201.174 C 177.447 210.205 184.835 217.593 193.866 217.593 L 193.866 217.593 L 317.397 217.593 L 317.397 217.593 C 326.428 217.593 333.816 210.205 333.816 201.174 L 333.816 201.174 L 333.816 104.971 L 333.816 104.971 L 358.724 104.971 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 152.532 84.832 L 358.782 84.832 L 358.782 84.832 L 358.782 103.315 L 358.782 103.315 L 152.532 103.315 L 152.532 103.315 L 152.532 84.832 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 111.945 72.958 L 155.068 72.958 L 155.068 72.958 C 167.411 72.958 177.510 83.056 177.510 95.399 L 177.510 95.399 L 177.510 138.522 L 177.510 138.522 C 177.510 150.865 167.411 160.964 155.068 160.964 L 155.068 160.964 L 111.945 160.964 L 111.945 160.964 C 99.602 160.964 89.504 150.865 89.504 138.522 L 89.504 138.522 L 89.504 95.399 L 89.504 95.399 C 89.504 83.056 99.602 72.958 111.945 72.958 M 111.350 89.608 L 155.663 89.608 L 155.663 89.608 C 158.521 89.608 160.860 91.946 160.860 94.805 L 160.860 94.805 L 160.860 139.117 L 160.860 139.117 C 160.860 141.975 158.521 144.314 155.663 144.314 L 155.663 144.314 L 111.350 144.314 L 111.350 144.314 C 108.492 144.314 106.153 141.975 106.153 139.117 L 106.153 139.117 L 106.153 94.805 L 106.153 94.805 C 106.153 91.946 108.492 89.608 111.350 89.608 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 132.638 89.403 C 159.197 89.213 151.301 107.870 152.557 117.103 L 152.557 117.103 L 170.861 115.389 L 170.861 115.389 L 161.171 84.263 L 161.171 84.263 C 151.660 85.977 142.149 87.690 132.638 89.403 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 152.531 89.601 L 163.328 89.601 L 163.328 89.601 L 163.328 119.953 L 163.328 119.953 L 152.531 119.953 L 152.531 119.953 L 152.531 89.601 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path d="M 129.921 144.295 L 206.931 144.295 L 206.931 144.295 L 206.931 160.171 L 206.931 160.171 L 129.921 160.171 L 129.921 160.171 L 129.921 144.295 Z" fill="#142642" fill-rule="evenodd" stroke="#142642" stroke-width="0.216"/>
+            <path class="logo-flame logo-flame-cup" d="M 262.800 56.373 C 212.692 70.372 179.813 53.143 193.016 10.069 L 193.016 10.069 C 210.305 63.552 337.929 22.273 303.351 78.987 L 303.351 78.987 C 303.351 78.987 312.908 42.374 262.800 56.373 Z" fill="#d9542c" fill-rule="evenodd" stroke="#d9542c" stroke-width="0.216"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <h1 class="brand-title">منوی تا کافه...</h1>
+          <p class="brand-tagline">
+            «تئوری انتخاب» • قهوه، دمنوش، شیک • پیشخوان تمام‌شفاف با دقت ۰.۱ گرم
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="open-story-header" class="btn-story-header">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+          <span>داستان و فلسفه کافه</span>
+        </button>
+        <button type="button" id="motion-toggle" class="btn-motion-toggle" aria-label="توقف حرکت‌های تزئینی">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">توقف حرکت</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Menu Navigation + Live Active Category Indicator -->
+  <div class="sticky-nav-shell" id="sticky-nav-shell">
+    <div class="container">
+      <!-- Live Current-Group Status Strip -->
+      <div class="active-context-bar" aria-live="polite">
+        <div class="context-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="context-prefix">در حال مشاهده منو:</span>
+          <strong id="current-group-name" class="context-group">نیاز اول: بقا و اصالت • قهوه‌های پایه و گرم</strong>
+        </div>
+        <span id="current-group-step" class="context-step">۱ از ۵</span>
+      </div>
+
+      <!-- Horizontal Single-Row Category Pills (Scrollable with fade masks) -->
+      <nav class="category-nav" aria-label="گروه‌های منوی تا کافه">
+        <div class="category-scroller scroller" id="category-scroller">
+          <a href="#cat-1" class="cat-pill is-active" data-target="cat-1" data-label="نیاز اول: بقا و اصالت • قهوه‌های پایه و گرم" data-step="۱ از ۵">
+            <span class="pill-num">۱</span>
+            <span class="pill-text">بقا و اصالت <small>قهوه‌های پایه</small></span>
+          </a>
+          <a href="#cat-2" class="cat-pill" data-target="cat-2" data-label="نیاز دوم: قدرت و مهارت • دم‌آوری‌های تخصصی و سرد" data-step="۲ از ۵">
+            <span class="pill-num">۲</span>
+            <span class="pill-text">قدرت و مهارت <small>تخصصی و سرد</small></span>
+          </a>
+          <a href="#cat-3" class="cat-pill" data-target="cat-3" data-label="نیاز سوم: عشق و تعلق • نوشیدنی‌های گرم" data-step="۳ از ۵">
+            <span class="pill-num">۳</span>
+            <span class="pill-text">عشق و تعلق <small>نوشیدنی‌های گرم</small></span>
+          </a>
+          <a href="#cat-4" class="cat-pill" data-target="cat-4" data-label="نیاز چهارم: آزادی و رهایی • شیک‌ها و نوشیدنی‌های خنک" data-step="۴ از ۵">
+            <span class="pill-num">۴</span>
+            <span class="pill-text">آزادی و رهایی <small>شیک و خنک</small></span>
+          </a>
+          <a href="#cat-5" class="cat-pill" data-target="cat-5" data-label="نیاز پنجم: لذت و تفریح • همراهان کتاب و گفتگو" data-step="۵ از ۵">
+            <span class="pill-num">۵</span>
+            <span class="pill-text">لذت و تفریح <small>کتاب و گفتگو</small></span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Compact Search & Temperature Filter -->
+      <div class="menu-tools">
+        <search class="menu-search">
+          <label for="menu-search-input" class="visually-hidden">جستجو در آیتم‌های منو</label>
+          <input
+            type="search"
+            id="menu-search-input"
+            placeholder="جستجو در منو (مثلاً اسپرسو، شربت، لته...)"
+            autocomplete="off"
+          >
+        </search>
+        <div class="temp-filters" role="group" aria-label="فیلتر دمای نوشیدنی">
+          <button type="button" class="filter-chip is-selected" data-filter="all" aria-pressed="true">همه</button>
+          <button type="button" class="filter-chip" data-filter="hot" aria-pressed="false">گرم</button>
+          <button type="button" class="filter-chip" data-filter="cold" aria-pressed="false">سرد</button>
+          <button type="button" class="filter-chip" data-filter="companion" aria-pressed="false">همراه</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Menu Content (Immediately accessible!) -->
+  <main class="container menu-main" id="menu-main">
+    <!-- Subtle Craft Ribbon (Printed menu front banner) -->
+    <div class="transparent-bar-banner">
+      <span class="banner-quote">«بیا گفتگو کنیم...»</span>
+      <span class="banner-text">پیشخوان تمام‌شفاف: هیچ‌چیز پنهان نیست؛ تمام مراحل دم‌آوری روبروی شماست.</span>
+      <div class="scale-live-pill" aria-hidden="true">
+        <svg class="mini-drip-svg" viewBox="0 0 28 28" width="22" height="22">
+          <path d="M6 5h16l-6 9h-4L6 5z" fill="var(--orange-bright)"/>
+          <circle class="drip-dot" cx="14" cy="17" r="1.7" fill="#ffd8c7"/>
+          <rect x="7" y="21" width="14" height="3.5" rx="1.5" fill="var(--cream)"/>
+        </svg>
+        <span class="scale-readout" id="scale-readout" dir="ltr">18.0g</span>
+        <span class="scale-precision-tag" dir="ltr">±0.1g</span>
+      </div>
+    </div>
+
+    <!-- Empty search state -->
+    <div id="empty-search-state" class="empty-state" hidden>
+      <p>آیتمی با این عنوان پیدا نشد.</p>
+      <button type="button" id="reset-filters-btn" class="btn-reset">نمایش کامل منو</button>
+    </div>
+
+    <!-- CATEGORY 1 -->
+    <section class="menu-section" id="cat-1" aria-labelledby="cat-1-title" data-step="۱ از ۵" data-label="نیاز اول: بقا و اصالت • قهوه‌های پایه و گرم">
+      <div class="section-banner">
+        <div class="section-heading-wrap">
+          <span class="need-badge">نیاز اول</span>
+          <div>
+            <h2 id="cat-1-title">بقا و اصالت • قهوه‌های پایه و گرم</h2>
+            <p class="section-sub-en" lang="en" dir="ltr">Survival &amp; Essence: Essential Hot Coffee, calibrated to 0.1g</p>
+          </div>
+        </div>
+        <p class="section-whisper">آرامش، ثبات و طعم واقعی قهوه بدون هیچ اغراق</p>
+      </div>
+
+      <ul class="menu-grid">
+        <li class="menu-card" data-temp="hot" data-keywords="اسپرسو تک دابل شات espresso">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-espresso"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>اسپرسو</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+            <p class="item-desc">تک یا دابل شات</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="آمریکانو اسپرسو رقیق آب جوش americano">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-americano"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>آمریکانو</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+            <p class="item-desc">اسپرسو رقیق شده با آب جوش</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="قهوه ترک سنتی غلیظ اصیل turkish">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-turkish"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>قهوه ترک</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+            <p class="item-desc">سنتی، غلیظ و اصیل</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="کافه لته شیر اسپرسو latte">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-latte"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>کافه لته</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+            <p class="item-desc">همنشینی لطیف شیر و اسپرسو</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="کاپوچینو کلاسیک فوم شیر پف دار اسپرسو cappuccino">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-cappuccino"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>کاپوچینو کلاسیک</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+            <p class="item-desc">همنشینی فوم شیر پف‌دار و اسپرسو</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="موکا اسپرسو شیر شکلات mocha">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-mocha"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>موکا</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+            <p class="item-desc">ترکیب اسپرسو، شیر و شکلات</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CATEGORY 2 -->
+    <section class="menu-section" id="cat-2" aria-labelledby="cat-2-title" data-step="۲ از ۵" data-label="نیاز دوم: قدرت و مهارت • دم‌آوری‌های تخصصی و سرد">
+      <div class="section-banner">
+        <div class="section-heading-wrap">
+          <span class="need-badge">نیاز دوم</span>
+          <div>
+            <h2 id="cat-2-title">قدرت و مهارت • دم‌آوری‌های تخصصی و سرد</h2>
+            <p class="section-sub-en" lang="en" dir="ltr">Power &amp; Craft: Specialty &amp; Iced Coffee, 100% visible craft</p>
+          </div>
+        </div>
+        <p class="section-whisper">ترازوی دیجیتال ۰.۱ گرم، دقت باریستا و شفافیت کامل</p>
+      </div>
+
+      <ul class="menu-grid">
+        <li class="menu-card" data-temp="cold" data-keywords="کلدبرو دم آوری سرد ۲۴ ساعته عصاره گیری سنجیده coldbrew">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-coldbrew"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>کلدبرو</h3>
+              <span class="item-tag tag-cold">سرد • تخصصی</span>
+            </div>
+            <p class="item-desc">دم‌آوری سرد ۲۴ ساعته با عصاره‌گیری سنجیده</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="آیسد کافی خنک خالص قهوه iced coffee">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-icedcoffee"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>آیسد کافی</h3>
+              <span class="item-tag tag-cold">سرد</span>
+            </div>
+            <p class="item-desc">طعم خنک و خالص قهوه</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="آیسد لته اسپرسو شیر خنک یخ iced latte">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-icedlatte"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>آیسد لته</h3>
+              <span class="item-tag tag-cold">سرد</span>
+            </div>
+            <p class="item-desc">اسپرسو و شیر خنک روی یخ</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="آیسد موکا اسپرسو شکلات شیر سرد iced mocha">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-icedmocha"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>آیسد موکا</h3>
+              <span class="item-tag tag-cold">سرد</span>
+            </div>
+            <p class="item-desc">اسپرسو، شکلات و شیر سرد</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="آفوگاتو بستنی وانیلی شات اسپرسوی داغ affogato">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-affogato"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>آفوگاتو</h3>
+              <span class="item-tag tag-cold">سرد و داغ</span>
+            </div>
+            <p class="item-desc">همنشینی بستنی وانیلی و شات اسپرسوی داغ</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CATEGORY 3 -->
+    <section class="menu-section" id="cat-3" aria-labelledby="cat-3-title" data-step="۳ از ۵" data-label="نیاز سوم: عشق و تعلق • نوشیدنی‌های گرم">
+      <div class="section-banner">
+        <div class="section-heading-wrap">
+          <span class="need-badge">نیاز سوم</span>
+          <div>
+            <h2 id="cat-3-title">عشق و تعلق • نوشیدنی‌های گرم</h2>
+            <p class="section-sub-en" lang="en" dir="ltr">Love &amp; Belonging: Warming Hot Beverages</p>
+          </div>
+        </div>
+        <p class="section-whisper">گرمای صمیمانه برای گفتگوهای تازه و لحظه‌های باهم‌بودن</p>
+      </div>
+
+      <ul class="menu-grid">
+        <li class="menu-card" data-temp="hot" data-keywords="چای کرک گرم karak">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-karak"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>چای کرک</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="هات چاکلت شکلات داغ hot chocolate">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-hotchoc"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>هات چاکلت</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="ماسالا ادویه چای گرم masala">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-masala"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>ماسالا</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="نسکافه گرم nescafe">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-nescafe"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>نسکافه</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="کاپوچینو گرم cappuccino">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-cappuccino"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>کاپوچینو</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="لته پسته زعفران گرم pistachio saffron latte">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-pistachio-latte"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>لته پسته زعفران</h3>
+              <span class="item-tag tag-hot">گرم • ویژه</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CATEGORY 4 -->
+    <section class="menu-section" id="cat-4" aria-labelledby="cat-4-title" data-step="۴ از ۵" data-label="نیاز چهارم: آزادی و رهایی • شیک‌ها و نوشیدنی‌های خنک">
+      <div class="section-banner">
+        <div class="section-heading-wrap">
+          <span class="need-badge">نیاز چهارم</span>
+          <div>
+            <h2 id="cat-4-title">آزادی و رهایی • شیک‌ها و نوشیدنی‌های خنک</h2>
+            <p class="section-sub-en" lang="en" dir="ltr">Freedom &amp; Adventure: Cold Shakes &amp; Refreshing Drinks</p>
+          </div>
+        </div>
+        <p class="section-whisper">انتخابی رها، خنک و پرنشاط برای مسیر شخصی خودت</p>
+      </div>
+
+      <ul class="menu-grid">
+        <li class="menu-card" data-temp="cold" data-keywords="شیک نوتلا شکلاتی غلیظ اصیل nutella shake">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-shake-nutella"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>شیک نوتلا</h3>
+              <span class="item-tag tag-cold">خنک</span>
+            </div>
+            <p class="item-desc">شکلاتی غلیظ و اصیل</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="شیک شکلات طعم اصیل شکلات chocolate shake">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-shake-choc"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>شیک شکلات</h3>
+              <span class="item-tag tag-cold">خنک</span>
+            </div>
+            <p class="item-desc">طعم اصیل شکلات</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="میلک شیک کلاسیک خامه ای milkshake">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-milkshake"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>میلک شیک</h3>
+              <span class="item-tag tag-cold">خنک</span>
+            </div>
+            <p class="item-desc">کلاسیک و خامه‌ای</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="شیک قهوه خنک قهوه بستنی coffee shake">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-shake-coffee"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>شیک قهوه</h3>
+              <span class="item-tag tag-cold">خنک</span>
+            </div>
+            <p class="item-desc">ترکیب خنک قهوه و بستنی</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="cold" data-keywords="شربت اصفهان افسون دو رنگ خنکای اصیل نصف جهان">
+          <div class="item-icon-box">
+            <svg class="item-svg is-cold" aria-hidden="true"><use href="#icon-esfahan"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>شربت اصفهان</h3>
+              <span class="item-tag tag-cold">خنک • اصیل</span>
+            </div>
+            <p class="item-desc">افسون دو رنگ، خنکای اصیل نصف‌جهان</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CATEGORY 5 -->
+    <section class="menu-section" id="cat-5" aria-labelledby="cat-5-title" data-step="۵ از ۵" data-label="نیاز پنجم: لذت و تفریح • همراهان کتاب و گفتگو">
+      <div class="section-banner">
+        <div class="section-heading-wrap">
+          <span class="need-badge">نیاز پنجم</span>
+          <div>
+            <h2 id="cat-5-title">لذت و تفریح • همراهان کتاب و گفتگو</h2>
+            <p class="section-sub-en" lang="en" dir="ltr">Fun &amp; Leisure: Reading Companion</p>
+          </div>
+        </div>
+        <p class="section-whisper">درنگ میان ورق‌های کتاب، کشف ایده‌ها و شیرینی گفتگو</p>
+      </div>
+
+      <ul class="menu-grid">
+        <li class="menu-card" data-temp="hot" data-keywords="دمنوش ها باریستا بپرس herbal tea">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-herbal"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>دمنوش‌ها</h3>
+              <span class="item-tag tag-hot">گرم • گیاهی</span>
+            </div>
+            <p class="item-desc">از باریستا بپرس</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="hot" data-keywords="چای سیاه دم کشیده اصیل سیروپ زعفران black tea">
+          <div class="item-icon-box">
+            <svg class="item-svg is-hot" aria-hidden="true"><use href="#icon-blacktea"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>چای سیاه</h3>
+              <span class="item-tag tag-hot">گرم</span>
+            </div>
+            <p class="item-desc">دم‌کشیده اصیل، همراه با سیروپ زعفران</p>
+          </div>
+        </li>
+
+        <li class="menu-card" data-temp="companion" data-keywords="کیک روز همراه کتاب cake">
+          <div class="item-icon-box">
+            <svg class="item-svg" aria-hidden="true"><use href="#icon-cake"></use></svg>
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>کیک روز</h3>
+              <span class="item-tag tag-companion">همراه گفتگو</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Craft Callouts (After all menu categories) -->
+    <section class="craft-callout-pair" aria-label="اصول دم‌آوری و پیشخوان تا کافه">
+      <aside class="craft-callout" aria-label="سنجش دقیق قهوه">
+        <div class="craft-callout-icons" aria-hidden="true">
+          <svg class="craft-svg"><use href="#icon-scale"></use></svg>
+        </div>
+        <p>سنجش با ترازوی دیجیتال تا دقت <strong>۰.۱ گرم</strong> • دم‌آوری در دیدرس کامل شما روبروی پیشخوان</p>
+      </aside>
+
+      <aside class="craft-callout" aria-label="پیشخوان بدون حائل">
+        <div class="craft-callout-icons" aria-hidden="true">
+          <svg class="craft-svg"><use href="#icon-pourover"></use></svg>
+        </div>
+        <p><strong>پیشخوان بدون حائل:</strong> در تا کافه، تمام مسیر دانه تا فنجان جلوی چشمان شماست.</p>
+      </aside>
+    </section>
+
+    <!-- Bottom Invitation to Open Back-Page Philosophy -->
+    <section class="story-teaser-card" aria-label="دعوت به خواندن داستان تا کافه">
+      <div class="nine-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="teaser-copy">
+        <p class="teaser-quote">«ما برای ارضای نیازهایمان انتخاب می‌کنیم؛ فنجان امروز شما پاسخ به کدام نیاز است؟»</p>
+        <p class="teaser-attrib">— ویلیام گلسر، تئوری انتخاب</p>
+      </div>
+      <button type="button" id="open-story-footer" class="btn-story-teaser">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+        <span>خواندن صفحه دوم: داستان و فلسفه تا کافه...</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Compact Footer with Cafe Wall Signature & Verified Location Info -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-wall-art" aria-label="شعار دیوار تا کافه">
+        <span class="wall-chip">چته؟</span>
+        <span class="wall-chip wall-chip-accent">حضور بودن</span>
+        <span class="wall-chip">بیا گفتگو کنیم...</span>
+      </div>
+      <p class="footer-slogan">تا کافه... • تأسیس ۱۴۰۱ • سکوی حرفه‌ای‌ها — اینجا قهوه بهانه است؛ پرواز، هدف.</p>
+      <div class="footer-meta">
+        <a href="https://instagram.com/ta_cafe_esf" target="_blank" rel="noopener noreferrer" dir="ltr">@ta_cafe_esf</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Non-intrusive Floating Pill to open Back-Page Philosophy & Cafe Story -->
+  <button
+    type="button"
+    id="floating-story-btn"
+    class="floating-story-btn"
+    aria-haspopup="dialog"
+    aria-controls="story-dialog"
+  >
+    <span class="floating-emblem" aria-hidden="true">
+      <svg class="ui-icon"><use href="#icon-book"></use></svg>
+    </span>
+    <span class="floating-label">فلسفه و داستان تا کافه</span>
+  </button>
+
+  <!-- Back-Page Story & Philosophy Modal Dialog (Native <dialog> per modern-web-guidance) -->
+  <dialog id="story-dialog" closedby="any" aria-labelledby="story-dialog-title">
+    <div class="story-modal-frame">
+      <header class="story-modal-header">
+        <div class="story-modal-brand">
+          <span class="story-badge">صفحه دوم منو • سکوی حرفه‌ای‌ها</span>
+          <h1 id="story-dialog-title">داستانی از قهوه، انتخاب و پرواز انسان‌ها</h1>
+        </div>
+        <button type="button" id="close-story-btn" class="btn-close-modal" aria-label="بستن پنجره داستان تا کافه">
+          <span aria-hidden="true">×</span>
+          <span class="close-text">بازگشت به منو</span>
+        </button>
+      </header>
+
+      <div class="story-reading-progress" aria-hidden="true">
+        <div class="story-reading-bar" id="story-reading-bar"></div>
+      </div>
+
+      <div class="story-scroll-area" id="story-scroll-area">
+        <!-- Chapter 1: Opening -->
+        <section class="story-chapter story-hero-box">
+          <div class="story-logo-mini">
+            <img src="assets/logo.svg" alt="لوگوی تا کافه" width="2136" height="526">
+            <span>تأسیس ۱۴۰۱ • اصفهان</span>
+          </div>
+          <p class="lead-paragraph">
+            شاید برای نوشیدن یک فنجان قهوه وارد <strong>تا کافه...</strong> شده باشید؛ اما داستان ما از جایی فراتر از قهوه آغاز می‌شود.
+          </p>
+          <p>
+            نام «تا» برای ما فقط یک واژه نیست؛ یادآور دو مفهوم عمیق است: <strong>تئوری</strong> و <strong>انتخاب</strong>.
+          </p>
+          <p>
+            الهام‌بخش این نام، کتاب ارزشمند <cite>«تئوری انتخاب»</cite> اثر ویلیام گلسر است؛ کتابی که نگاه ما را به انسان، رفتار و مسئولیت انتخاب‌هایش به چالش می‌کشد.
+          </p>
+        </section>
+
+        <!-- Chapter 2: Five Basic Human Needs (Interactive links back to menu!) -->
+        <section class="story-chapter">
+          <h2 class="chapter-heading">پنج نیاز اساسی انسان از نگاه ویلیام گلسر</h2>
+          <p class="chapter-hint">روی هر نیاز بزنید تا نوشیدنی‌های متناظرش را در منو ببینید:</p>
+
+          <ol class="needs-story-list">
+            <li class="need-story-card">
+              <div class="need-head">
+                <span class="need-circle">۱</span>
+                <h3>بقا و اصالت</h3>
+              </div>
+              <p>نیاز به زندگی، آرامش و احساس امنیت.</p>
+              <button type="button" class="btn-jump-cat" data-jump="cat-1">مشاهده در منو ↙</button>
+            </li>
+
+            <li class="need-story-card">
+              <div class="need-head">
+                <span class="need-circle">۲</span>
+                <h3>قدرت و مهارت</h3>
+              </div>
+              <p>نیاز به توانمندی، موفقیت، اثرگذاری و ارزشمند بودن.</p>
+              <button type="button" class="btn-jump-cat" data-jump="cat-2">مشاهده در منو ↙</button>
+            </li>
+
+            <li class="need-story-card">
+              <div class="need-head">
+                <span class="need-circle">۳</span>
+                <h3>عشق و تعلق</h3>
+              </div>
+              <p>نیاز به دوست داشتن، دوست داشته شدن و ارتباط با دیگران.</p>
+              <button type="button" class="btn-jump-cat" data-jump="cat-3">مشاهده در منو ↙</button>
+            </li>
+
+            <li class="need-story-card">
+              <div class="need-head">
+                <span class="need-circle">۴</span>
+                <h3>آزادی و رهایی</h3>
+              </div>
+              <p>نیاز به استقلال، انتخاب و داشتن مسیر شخصی.</p>
+              <button type="button" class="btn-jump-cat" data-jump="cat-4">مشاهده در منو ↙</button>
+            </li>
+
+            <li class="need-story-card">
+              <div class="need-head">
+                <span class="need-circle">۵</span>
+                <h3>لذت و تفریح</h3>
+              </div>
+              <p>نیاز به شادی، کشف، تجربه و آموختن.</p>
+              <button type="button" class="btn-jump-cat" data-jump="cat-5">مشاهده در منو ↙</button>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Chapter 3: Two Columns Narrative -->
+        <section class="story-chapter story-two-col">
+          <article class="story-paper-card">
+            <h2 class="chapter-heading">بستری برای نیازهای انسان</h2>
+            <p>
+              ما در تا کافه... به این باور رسیده‌ایم که یک کافه می‌تواند بستری برای پاسخ دادن به بخشی از این نیازهای انسانی باشد.
+            </p>
+            <p>
+              اینجا می‌توانی در آرامش قهوه بنوشی، با آدم‌های تازه آشنا شوی، احساس تعلق کنی، دانسته‌هایت را افزایش دهی، ایده‌هایت را مطرح کنی و برای رؤیاهایت قدمی برداری.
+            </p>
+            <p>
+              ما کتاب‌ها را به میزهای کافه آوردیم، گفتگو را جدی گرفتیم، از فلسفه پرسیدیم و یادگیری را به بخشی از تجربه کافه تبدیل کردیم.
+            </p>
+            <p class="emphasis-line">
+              اما رؤیای ما بزرگ‌تر از این‌هاست. ما می‌خواهیم تا کافه... محل تلاقی آدم‌ها و اندیشه‌ها باشد.
+            </p>
+          </article>
+
+          <article class="story-paper-card">
+            <h2 class="chapter-heading">تلاقی آدم‌ها و اندیشه‌ها</h2>
+            <p>
+              شاید با مسئله‌ای در زندگی شخصی‌ات روبه‌رو باشی؛ شاید کسب‌وکارت به راهنمایی نیاز داشته باشد، برای تصمیمی مهم تردید داشته باشی یا به دنبال مسیری تازه برای رشد باشی.
+            </p>
+            <p>
+              اینجا می‌توانی با مشاوران، کوچ‌ها، کارآفرینان، صاحبان تجربه و انسان‌هایی آشنا شوی که شاید هرکدام دریچه‌ای تازه به روی تو باز کنند.
+            </p>
+            <p>
+              گاهی پاسخ یک مسئله در یک کتاب است؛ گاهی در تجربه یک انسان؛ و گاهی در گفتگویی اتفاقی که هیچ‌وقت تصورش را نمی‌کردی.
+            </p>
+            <p>
+              ما ادعا نمی‌کنیم پاسخ تمام سؤال‌ها را می‌دانیم؛ اما می‌خواهیم فضایی بسازیم که پرسیدن، آموختن، ارتباط گرفتن و پیدا کردن راه‌های تازه در آن ممکن باشد.
+            </p>
+            <p class="emphasis-line">
+              در اینجا قرار نیست همه شبیه هم فکر کنند؛ قرار است هرکس فرصت انتخاب مسیر خودش را داشته باشد.
+            </p>
+          </article>
+        </section>
+
+        <!-- Chapter 4: Platform of Professionals -->
+        <section class="story-chapter story-platform-box">
+          <h2 class="chapter-heading">سکوی حرفه‌ای‌ها</h2>
+          <p>
+            نام «سکوی حرفه‌ای‌ها» نیز از همین باور می‌آید.
+          </p>
+          <p>
+            حرفه‌ای بودن، عنوان یا موقعیت نیست؛ یک مسیر است. مسیری که با یادگیری آغاز می‌شود، با انتخاب ادامه پیدا می‌کند و با تلاش به پرواز می‌رسد.
+          </p>
+          <p>
+            شاید امروز فقط برای یک فنجان قهوه اینجا باشید؛ اما فردا ممکن است همین‌جا با یک دوست، یک شریک تجاری، یک استاد، یک مشاور یا حتی ایده‌ای آشنا شوید که مسیر زندگیتان را تغییر دهد.
+          </p>
+        </section>
+
+        <!-- Chapter 5: Interactive Closing Question -->
+        <section class="story-chapter story-question-box">
+          <h2>حالا یک سؤال:</h2>
+          <p class="question-text">
+            اگر این فنجان قهوه فرصتی برای انتخاب یک تغییر در زندگیتان باشد، چه چیزی را انتخاب می‌کنید؟
+          </p>
+
+          <div class="choice-chips" role="group" aria-label="انتخاب امروز شما">
+            <button type="button" class="choice-chip" data-choice="آرامش و حضور در لحظه">آرامش و حضور</button>
+            <button type="button" class="choice-chip" data-choice="شروع یک مسیر یا ایده تازه">شروع یک مسیر تازه</button>
+            <button type="button" class="choice-chip" data-choice="گفتگویی عمیق با یک انسان تازه">گفتگویی عمیق</button>
+            <button type="button" class="choice-chip" data-choice="خواندن یک کتاب و یادگیری">یادگیری و کتاب</button>
+          </div>
+          <p class="choice-feedback" id="choice-feedback" aria-live="polite"></p>
+
+          <p class="closing-line">
+            ما قهوه را آماده می‌کنیم؛<br>
+            آشنایی‌ها، گفتگوها و انتخاب‌های بعدی با شماست.
+          </p>
+        </section>
+
+        <!-- Story Footer Seal -->
+        <footer class="story-modal-footer">
+          <div class="seal-badge">
+            <strong>حضور بودن</strong>
+            <span>«مرگ را جهانی کند...»</span>
+          </div>
+          <div class="story-signoff">
+            <strong>تا کافه... • سکوی حرفه‌ای‌ها</strong>
+            <span>اینجا قهوه بهانه است؛ پرواز، هدف.</span>
+            <small dir="ltr">@ta_cafe_esf</small>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
