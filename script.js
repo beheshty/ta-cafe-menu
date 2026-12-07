@@ -15,8 +15,6 @@
   const emptyState = document.getElementById('empty-search-state');
   const resetFiltersBtn = document.getElementById('reset-filters-btn');
 
-  const motionToggleBtn = document.getElementById('motion-toggle');
-  const motionLabel = motionToggleBtn?.querySelector('.motion-label');
   const scaleReadout = document.getElementById('scale-readout');
   const scalePill = scaleReadout?.closest('.scale-live-pill');
 
@@ -35,6 +33,8 @@
 
   let activeFilter = 'all';
   let activeSectionId = 'cat-1';
+  let isProgrammaticScroll = false;
+  let programmaticScrollTimer = 0;
 
   /* -------------------------------------------------------------------------- */
   /* 1. Sync sticky navigation height for accurate anchor & scroll-spy offsets  */
@@ -77,8 +77,26 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* 3. Active category state + Scroll-Spy                                      */
+  /* 3. Active category state + Smooth Scroll-Spy                               */
   /* -------------------------------------------------------------------------- */
+  function endProgrammaticScroll() {
+    isProgrammaticScroll = false;
+    if (programmaticScrollTimer) {
+      clearTimeout(programmaticScrollTimer);
+      programmaticScrollTimer = 0;
+    }
+  }
+
+  function startProgrammaticScroll() {
+    isProgrammaticScroll = true;
+    if (programmaticScrollTimer) clearTimeout(programmaticScrollTimer);
+    programmaticScrollTimer = setTimeout(endProgrammaticScroll, 750);
+  }
+
+  window.addEventListener('scrollend', endProgrammaticScroll, { passive: true });
+  window.addEventListener('wheel', endProgrammaticScroll, { passive: true });
+  window.addEventListener('touchstart', endProgrammaticScroll, { passive: true });
+
   function setActiveCategory(sectionId, scrollPill = true) {
     const targetSection = menuSections.find((s) => s.id === sectionId && !s.hidden);
     if (!targetSection) return;
@@ -95,11 +113,18 @@
       pill.classList.toggle('is-active', isMatch);
       if (isMatch) {
         pill.setAttribute('aria-current', 'location');
-        if (scrollPill) {
-          try {
-            pill.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
-          } catch {
-            pill.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (scrollPill && categoryScroller) {
+          const scrollerRect = categoryScroller.getBoundingClientRect();
+          const pillRect = pill.getBoundingClientRect();
+          const isFullyVisible =
+            pillRect.left >= scrollerRect.left + 12 &&
+            pillRect.right <= scrollerRect.right - 12;
+          if (!isFullyVisible) {
+            try {
+              pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest', container: 'nearest' });
+            } catch {
+              pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+            }
           }
         }
       } else {
@@ -108,9 +133,22 @@
     }
   }
 
+  function scrollToCategory(sectionId) {
+    const targetSection = document.getElementById(sectionId);
+    if (!targetSection) return;
+    if (targetSection.hidden) {
+      resetMenuFilters();
+    }
+    startProgrammaticScroll();
+    setActiveCategory(sectionId, true);
+    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   let scrollSpyRaf = 0;
   function updateActiveSectionFromScroll() {
     scrollSpyRaf = 0;
+    if (isProgrammaticScroll) return;
+
     const visibleSections = menuSections.filter((s) => !s.hidden);
     if (visibleSections.length === 0) return;
 
@@ -126,7 +164,6 @@
       }
     }
 
-    // If scrolled right to the bottom of the page, highlight the last visible group
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
       current = visibleSections[visibleSections.length - 1];
     }
@@ -139,6 +176,7 @@
   window.addEventListener(
     'scroll',
     () => {
+      if (isProgrammaticScroll) return;
       if (!scrollSpyRaf) {
         scrollSpyRaf = requestAnimationFrame(updateActiveSectionFromScroll);
       }
@@ -149,15 +187,9 @@
   for (const pill of catPills) {
     pill.addEventListener('click', (e) => {
       const targetId = pill.dataset.target;
-      const targetSection = targetId ? document.getElementById(targetId) : null;
-      if (!targetSection) return;
-
+      if (!targetId) return;
       e.preventDefault();
-      if (targetSection.hidden) {
-        resetMenuFilters();
-      }
-      setActiveCategory(targetId, true);
-      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToCategory(targetId);
     });
   }
 
@@ -203,6 +235,15 @@
       emptyState.hidden = totalVisible > 0;
     }
 
+    // Ensure filtered-in visible items reveal smoothly without staying hidden
+    if (root.classList.contains('has-reveal-js')) {
+      for (const el of document.querySelectorAll('.menu-card:not([hidden]), .section-banner')) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+          el.classList.add('is-revealed');
+        }
+      }
+    }
+
     const firstVisible = menuSections.find((s) => !s.hidden);
     if (firstVisible) {
       updateActiveSectionFromScroll();
@@ -243,11 +284,35 @@
   resetFiltersBtn?.addEventListener('click', resetMenuFilters);
 
   /* -------------------------------------------------------------------------- */
-  /* 5. Ambient Motion Pause/Play Control (WCAG 2.2.2) + 0.1g Scale Readout     */
+  /* 5. Staggered Scroll Reveal + 0.1g Scale Readout                            */
   /* -------------------------------------------------------------------------- */
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (prefersReduced.matches && motionToggleBtn) {
-    motionToggleBtn.hidden = true;
+
+  if (!prefersReduced.matches && 'IntersectionObserver' in window) {
+    root.classList.add('has-reveal-js');
+    const revealTargets = Array.from(
+      document.querySelectorAll('.menu-card, .section-banner, .craft-callout')
+    );
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -36px 0px', threshold: 0.08 }
+    );
+
+    for (const el of revealTargets) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        el.classList.add('is-revealed');
+      } else {
+        revealObserver.observe(el);
+      }
+    }
   }
 
   let scaleRaf = 0;
@@ -267,7 +332,7 @@
   }
 
   function tickScale(now) {
-    if (!scaleReadout || prefersReduced.matches || root.getAttribute('data-motion') === 'paused') {
+    if (!scaleReadout || prefersReduced.matches) {
       setStaticScale();
       return;
     }
@@ -293,32 +358,11 @@
     scaleRaf = requestAnimationFrame(tickScale);
   }
 
-  function startScaleAnimation() {
-    if (!scaleReadout || prefersReduced.matches || root.getAttribute('data-motion') === 'paused') {
-      setStaticScale();
-      return;
-    }
-    if (scaleRaf) cancelAnimationFrame(scaleRaf);
-    scaleStartTime = 0;
+  if (scaleReadout && !prefersReduced.matches) {
     scaleRaf = requestAnimationFrame(tickScale);
+  } else {
+    setStaticScale();
   }
-
-  startScaleAnimation();
-
-  motionToggleBtn?.addEventListener('click', () => {
-    const isPaused = root.getAttribute('data-motion') === 'paused';
-    if (isPaused) {
-      root.removeAttribute('data-motion');
-      if (motionLabel) motionLabel.textContent = 'توقف حرکت';
-      motionToggleBtn.setAttribute('aria-label', 'توقف حرکت‌های تزئینی');
-      startScaleAnimation();
-    } else {
-      root.setAttribute('data-motion', 'paused');
-      if (motionLabel) motionLabel.textContent = 'پخش حرکت';
-      motionToggleBtn.setAttribute('aria-label', 'پخش حرکت‌های تزئینی');
-      setStaticScale();
-    }
-  });
 
   /* -------------------------------------------------------------------------- */
   /* 6. Native <dialog> Story Modal with Top-Layer Exit & Light-Dismiss Fallback*/
@@ -417,11 +461,8 @@
     btn.addEventListener('click', async () => {
       const targetId = btn.dataset.jump;
       await closeTopLayer(storyDialog);
-      resetMenuFilters();
       if (targetId) {
-        const section = document.getElementById(targetId);
-        setActiveCategory(targetId, true);
-        section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToCategory(targetId);
       }
     });
   }

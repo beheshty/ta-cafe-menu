@@ -132,7 +132,7 @@ svg {
 
 .logo-stage {
   position: relative;
-  inline-size: clamp(148px, 34vw, 210px);
+  inline-size: clamp(160px, 37vw, 228px);
   flex-shrink: 0;
 }
 
@@ -167,8 +167,7 @@ svg {
   flex-wrap: wrap;
 }
 
-.btn-story-header,
-.btn-motion-toggle {
+.btn-story-header {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -178,42 +177,16 @@ svg {
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.btn-story-header {
   background: var(--navy);
   color: #fff;
   border: 1px solid var(--navy);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-story-header:hover,
 .btn-story-header:focus-visible {
   background: var(--orange);
   border-color: var(--orange);
-}
-
-.btn-motion-toggle {
-  background: var(--card-bg);
-  color: var(--navy);
-  border: 1px solid var(--border);
-}
-
-.btn-motion-toggle:hover,
-.btn-motion-toggle:focus-visible {
-  border-color: var(--orange);
-  background: var(--orange-soft);
-}
-
-.motion-dot {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
-:root[data-motion="paused"] .motion-dot {
-  background: var(--ink-muted);
 }
 
 .ui-icon {
@@ -292,7 +265,6 @@ svg {
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
-  scroll-snap-type: inline proximity;
   scroll-padding-inline: 2.5rem;
   scrollbar-width: none;
   padding-block: 2px 4px;
@@ -412,8 +384,8 @@ svg {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion="paused"]) .category-scroller::before {
-      transition: inset 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .category-scroller::before {
+      transition: inset 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 }
@@ -693,10 +665,6 @@ svg {
   }
 }
 
-:root[data-motion="paused"] .menu-card {
-  --card-motion-state: paused !important;
-}
-
 .item-icon-box {
   flex-shrink: 0;
   inline-size: 62px;
@@ -972,61 +940,60 @@ svg {
   background: var(--navy);
 }
 
-/* Ambient Steam, Drip & Ice Animations (Opt-in to motion + Pause support) */
+/* Ambient Steam, Drip & Ice Animations (Respects OS prefers-reduced-motion) */
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="paused"]) .steam-path {
+  .steam-path {
     transform-box: fill-box;
     transform-origin: center bottom;
     animation: steam-rise 2.4s ease-in-out infinite;
     animation-play-state: var(--card-motion-state, running);
   }
 
-  :root:not([data-motion="paused"]) .steam-2 {
+  .steam-2 {
     animation-delay: 0.65s;
   }
 
-  :root:not([data-motion="paused"]) .steam-3 {
+  .steam-3 {
     animation-delay: 1.25s;
   }
 
-  :root:not([data-motion="paused"]) .drip-dot {
+  .drip-dot {
     animation: drip-fall 2.0s ease-in-out infinite;
     animation-play-state: var(--card-motion-state, running);
   }
 
-  :root:not([data-motion="paused"]) .ice-cube {
+  .ice-cube {
     transform-box: fill-box;
     transform-origin: center;
     animation: ice-bob 2.8s ease-in-out infinite;
     animation-play-state: var(--card-motion-state, running);
   }
 
-  :root:not([data-motion="paused"]) .pulse-dot {
+  .pulse-dot {
     animation: dot-pulse 2.2s ease-in-out infinite;
   }
 
-  :root:not([data-motion="paused"]) .logo-flame {
+  .logo-flame {
     transform-box: fill-box;
     transform-origin: center bottom;
-    animation: logo-breathe 3.6s ease-in-out infinite;
+    animation: logo-breathe 2.6s ease-in-out infinite;
   }
 
-  :root:not([data-motion="paused"]) .logo-flame-a {
-    animation-delay: 0.8s;
+  .logo-flame-a {
+    animation-delay: 0.55s;
   }
 
-  :root:not([data-motion="paused"]) .scale-lcd {
+  .scale-lcd {
     animation: lcd-glow 2.8s ease-in-out infinite;
   }
 
-  :root:not([data-motion="paused"]) .brew-wave {
+  .brew-wave {
     transform-box: fill-box;
     transform-origin: center;
     animation: wave-shift 2.4s ease-in-out infinite;
   }
 
-  /* Option 4: 9-dots diagonal wave, geometric wall-ribbon glint, and floating emblem halo */
-  :root:not([data-motion="paused"]) .wall-ribbon::after {
+  .wall-ribbon::after {
     content: "";
     position: absolute;
     inset-block: 0;
@@ -1037,31 +1004,31 @@ svg {
     animation: ribbon-glint 9s ease-in-out infinite;
   }
 
-  :root:not([data-motion="paused"]) .nine-dots span {
+  .nine-dots span {
     animation: nine-dot-wave 3.2s ease-in-out infinite;
   }
 
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(2),
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(4) {
+  .nine-dots span:nth-child(2),
+  .nine-dots span:nth-child(4) {
     animation-delay: 0.22s;
   }
 
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(3),
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(5),
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(7) {
+  .nine-dots span:nth-child(3),
+  .nine-dots span:nth-child(5),
+  .nine-dots span:nth-child(7) {
     animation-delay: 0.44s;
   }
 
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(6),
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(8) {
+  .nine-dots span:nth-child(6),
+  .nine-dots span:nth-child(8) {
     animation-delay: 0.66s;
   }
 
-  :root:not([data-motion="paused"]) .nine-dots span:nth-child(9) {
+  .nine-dots span:nth-child(9) {
     animation-delay: 0.88s;
   }
 
-  :root:not([data-motion="paused"]) .floating-emblem::before {
+  .floating-emblem::before {
     content: "";
     position: absolute;
     inset: -2px;
@@ -1121,38 +1088,50 @@ svg {
   }
 }
 
-/* Option 3: Scroll-driven gentle entry reveal for menu cards & section banners */
+/* Smooth staggered scroll-reveal for menu cards, section banners, and craft callouts */
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes menu-item-enter {
-      from {
-        opacity: 0.25;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+  html.has-reveal-js .menu-card:not(.is-revealed),
+  html.has-reveal-js .section-banner:not(.is-revealed),
+  html.has-reveal-js .craft-callout:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
 
-    :root:not([data-motion="paused"]) .menu-card,
-    :root:not([data-motion="paused"]) .section-banner,
-    :root:not([data-motion="paused"]) .craft-callout {
-      animation: menu-item-enter auto linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 30%;
-    }
+  html.has-reveal-js .menu-card,
+  html.has-reveal-js .section-banner,
+  html.has-reveal-js .craft-callout {
+    transition:
+      opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  html.has-reveal-js .menu-card:nth-child(3n + 1) { --reveal-delay: 0ms; }
+  html.has-reveal-js .menu-card:nth-child(3n + 2) { --reveal-delay: 85ms; }
+  html.has-reveal-js .menu-card:nth-child(3n + 3) { --reveal-delay: 170ms; }
+
+  html.has-reveal-js .menu-card.is-revealed,
+  html.has-reveal-js .section-banner.is-revealed,
+  html.has-reveal-js .craft-callout.is-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  html.has-reveal-js .menu-card.is-revealed:hover {
+    transform: translateY(-2px);
+    transition-delay: 0ms;
   }
 }
 
 @keyframes logo-breathe {
   0%, 100% {
-    opacity: 0.78;
-    transform: translateY(2px) scale(0.97);
+    opacity: 0.72;
+    transform: translate(0px, 6px) scale(0.94) rotate(-1.5deg);
   }
   50% {
     opacity: 1;
-    transform: translateY(-4px) scale(1.06);
+    transform: translate(-4px, -16px) scale(1.14) rotate(2deg);
   }
 }
 
