@@ -626,7 +626,6 @@ svg {
 }
 
 .menu-card {
-  --card-motion-state: paused;
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -645,7 +644,6 @@ svg {
 
 .menu-card.is-active-card,
 .menu-card:focus-within {
-  --card-motion-state: running;
   border-color: var(--orange);
   box-shadow: var(--shadow-md);
 }
@@ -658,7 +656,6 @@ svg {
 
 @media (prefers-reduced-motion: no-preference) {
   .menu-card:hover {
-    --card-motion-state: running;
     transform: translateY(-2px);
     border-color: var(--orange);
     box-shadow: var(--shadow-md);
@@ -945,28 +942,27 @@ svg {
   .steam-path {
     transform-box: fill-box;
     transform-origin: center bottom;
-    animation: steam-rise 2.4s ease-in-out infinite;
-    animation-play-state: var(--card-motion-state, running);
+    animation: steam-rise 5s ease-in-out infinite;
   }
 
   .steam-2 {
-    animation-delay: 0.65s;
+    animation-delay: 0.25s;
   }
 
   .steam-3 {
-    animation-delay: 1.25s;
+    animation-delay: 0.5s;
   }
 
   .drip-dot {
-    animation: drip-fall 2.0s ease-in-out infinite;
-    animation-play-state: var(--card-motion-state, running);
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: drip-fall 5s ease-in-out infinite;
   }
 
   .ice-cube {
     transform-box: fill-box;
     transform-origin: center;
-    animation: ice-bob 2.8s ease-in-out infinite;
-    animation-play-state: var(--card-motion-state, running);
+    animation: ice-bob 5s ease-in-out infinite;
   }
 
   .pulse-dot {
@@ -1136,33 +1132,33 @@ svg {
 }
 
 @keyframes steam-rise {
-  0%, 100% {
-    opacity: 0.9;
-    transform: translateY(0) scaleY(1);
+  0%, 38%, 100% {
+    opacity: 0.88;
+    transform: translateY(0) scaleY(1) scaleX(1);
   }
-  50% {
+  19% {
     opacity: 0.35;
-    transform: translateY(-4px) scaleY(1.08);
+    transform: translateY(-7px) scaleY(1.24) scaleX(0.92);
   }
 }
 
 @keyframes drip-fall {
-  0%, 100% {
+  0%, 38%, 100% {
     opacity: 0.9;
-    transform: translateY(0);
+    transform: translateY(0) scaleY(1);
   }
-  50% {
-    opacity: 0.35;
-    transform: translateY(3px);
+  19% {
+    opacity: 0.45;
+    transform: translateY(7px) scaleY(1.2);
   }
 }
 
 @keyframes ice-bob {
-  0%, 100% {
-    transform: translateY(0);
+  0%, 38%, 100% {
+    transform: translateY(0) rotate(0deg);
   }
-  50% {
-    transform: translateY(-2px);
+  19% {
+    transform: translateY(-5px) rotate(7deg);
   }
 }
 
